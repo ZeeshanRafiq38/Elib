@@ -1,8 +1,10 @@
 // console.log("Starting server...");
 import { config } from "./src/config/config";
 import app from "./src/app";
+import connectDB from "./src/config/db";
 
 const startServer = () => {
+  connectDB();
   const PORT = config.PORT || 3000;
 
   app.listen(PORT, () => {
