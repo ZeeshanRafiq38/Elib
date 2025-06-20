@@ -2,6 +2,8 @@ import { NextFunction, Request, Response } from "express";
 import createHttpError from "http-errors";
 import userModel from "./userModel";
 import bcrypt from "bcrypt";
+import { sign } from "jsonwebtoken";
+import { config } from "../config/config";
 
 const createUser = async (req: Request, res: Response, next: NextFunction) => {
   const { name, email, password } = req.body;
@@ -23,7 +25,11 @@ const createUser = async (req: Request, res: Response, next: NextFunction) => {
     password: hashedPassword,
   });
 
-  res.json({ id: newUser._id });
+  const token = sign({ sub: newUser._id }, config.jwt_secret as string, {
+    expiresIn: "7d",
+  });
+
+  res.json({ accessToken: token });
 };
 
 export { createUser };
