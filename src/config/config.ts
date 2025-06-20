@@ -3,7 +3,8 @@ conf();
 
 const _config = {
   PORT: process.env.PORT || 3000,
-  MONGO_URL_STRING: process.env.MONGO_URL_STRING
+  MONGO_URL_STRING: process.env.MONGO_URL_STRING,
+  env: process.env.NODE_ENV 
 };
 
 export const config = Object.freeze(_config);
