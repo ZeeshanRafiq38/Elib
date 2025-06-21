@@ -46,4 +46,23 @@ const createUser = async (req: Request, res: Response, next: NextFunction) => {
   }
 };
 
-export { createUser };
+const loginUser = async (req: Request, res: Response, next: NextFunction) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return next(createHttpError(400, "Email and password are required"));
+  }
+  const user = await userModel.findOne({ email });
+  if (!user) {
+    return next(createHttpError(404, "User not found"));
+  }
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) {
+    return next(createHttpError(401, "email and password is incorrect"));
+  }
+  const token = sign({ sub: user._id }, config.jwt_secret as string, {
+    expiresIn: "7d",
+  });
+  res.json({ accessToken: token });
+};
+
+export { createUser, loginUser };
