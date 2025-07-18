@@ -7,8 +7,8 @@ const bookRouter = express.Router();
 
 // file upload using multer
 const upload = multer({
-  dest: path.resolve(__dirname, "../../public/uploads"),
-  limits: { fieldSize: 3e7 },
+  dest: path.resolve(__dirname, "../../public/data/uploads"),
+  limits: { fileSize : 10 * 1024 * 1024 },
 });
 bookRouter.post(
   "/",
