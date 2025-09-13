@@ -1,9 +1,14 @@
 import path from "node:path";
+import fs from "node:path"
+
 import { NextFunction, Request, Response } from "express";
 import cloudinary from "../config/cloudinary";
 import createHttpError from "http-errors";
+import bookModel from "./bookModel";
 
 const createBook = async (req: Request, res: Response, next: NextFunction) => {
+  const { title, genre } = req.body;
+
   const files = req.files as { [filename: string]: Express.Multer.File[] };
 
   const coverImageMimeType = files.coverImage[0].mimetype.split("/")[1];
@@ -38,12 +43,22 @@ const createBook = async (req: Request, res: Response, next: NextFunction) => {
     console.log(uploadBookResult, "uploadBook result");
     console.log(uploadResult, "upload result");
 
+    // Here you can save the uploadResult and uploadBookResult to your database
+    const newBook = await bookModel.create({
+      title,
+      genre,
+      author: "",
+      coverImage: uploadResult.secure_url,
+      file: uploadBookResult.secure_url,
+    });
+
     res.json({});
   } catch (error) {
     console.log(error, "error uploading book file to cloudinary");
     return next(
       createHttpError(500, "Error uploading book file to cloudinary")
     );
+    ``;
   }
 };
 
